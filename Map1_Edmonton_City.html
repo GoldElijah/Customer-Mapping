@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Edmonton City — All Customers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; }
+    #header { background:#1F4E79; color:white; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+    #header h1 { font-size:17px; }
+    #header span { font-size:12px; opacity:0.85; }
+    #map { height:calc(100vh - 54px); width:100%; }
+    .custom-label { background:#FFEB3B; color:#1a1a1a; border:2px solid #E65100; border-radius:4px; padding:2px 7px; font-size:11px; font-weight:bold; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
+    .leaflet-popup-content b { color:#1F4E79; font-size:14px; }
+    .leaflet-popup-content p { margin:3px 0; font-size:12px; color:#333; }
+  </style>
+</head>
+<body>
+<div id="header">
+  <h1>📍 Edmonton City — All Customers</h1>
+  <span>21 customers | City of Edmonton, AB</span>
+</div>
+<div id="map"></div>
+<script>
+  const map = L.map('map').setView([53.555, -113.52], 11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom:19
+  }).addTo(map);
+
+  const customers = [
+    { no:1,  last:"Abelev",      full:"Iury Abelev",                     addr:"9824 217 ST NW",       ref:"000-00-053362", lat:53.5381, lon:-113.6906 },
+    { no:2,  last:"Arsenault",   full:"Jean Arsenault",                  addr:"12924-86 Street",      ref:"000-00-053431", lat:53.5884, lon:-113.4730 },
+    { no:3,  last:"Barreras",    full:"Benigno Barreras",                addr:"9257 208A ST NW",      ref:"000-00-053627", lat:53.5290, lon:-113.6750 },
+    { no:4,  last:"Berkenbosch", full:"Anne Berkenbosch",                addr:"13907 70 St",          ref:"000-00-053446", lat:53.6015, lon:-113.4491 },
+    { no:5,  last:"Chatenay",    full:"Devin Chatenay",                  addr:"1304 60 ST SW",        ref:"000-00-053342", lat:53.4218, lon:-113.4335 },
+    { no:6,  last:"Gordeyko",    full:"Claire Gordeyko",                 addr:"5025 50 ST",           ref:"000-00-053602", lat:53.5465, lon:-113.4930 },
+    { no:7,  last:"Grant",       full:"Scott Grant",                     addr:"12505 171 AVE NW",     ref:"000-00-053523", lat:53.6280, lon:-113.5120 },
+    { no:8,  last:"Hrominchuk",  full:"Peter Hrominchuk",                addr:"8207 71 ST NW",        ref:"000-00-053426", lat:53.5188, lon:-113.4365 },
+    { no:9,  last:"Kereliuk",    full:"Nadine MacGill & Hagen Kereliuk", addr:"3524 104A Street",     ref:"P2026-00319",   lat:53.4701, lon:-113.4988 },
+    { no:10, last:"Klein",       full:"Gisele & William Klein",          addr:"12259 168 Avenue NW",  ref:"P2026-00334",   lat:53.6220, lon:-113.5200 },
+    { no:11, last:"Molenkamp",   full:"Steven Molenkamp",                addr:"1159 McConachie Blvd", ref:"000-00-053485", lat:53.6376, lon:-113.4261 },
+    { no:12, last:"Newman",      full:"Terrance Newman",                 addr:"11922 124 ST NW",      ref:"000-00-053396", lat:53.5727, lon:-113.5364 },
+    { no:13, last:"O'Hara",      full:"Larry O'Hara",                    addr:"9142 154 ST NW",       ref:"000-00-053457", lat:53.5261, lon:-113.5875 },
+    { no:14, last:"Pearse",      full:"Anthony Pearse",                  addr:"10617 151 Street NW",  ref:"P2026-00263",   lat:53.5450, lon:-113.5750 },
+    { no:15, last:"Philips",     full:"Lisa Philips",                    addr:"13444 113 ST NW",      ref:"000-00-053416", lat:53.5968, lon:-113.5155 },
+    { no:16, last:"Roberts",     full:"Leonard Roberts",                 addr:"15832 100 AVE NW",     ref:"000-00-053366", lat:53.5395, lon:-113.5954 },
+    { no:17, last:"Ross",        full:"Jordan Ross",                     addr:"5014 51 AVE",          ref:"000-00-053467", lat:53.5455, lon:-113.4955 },
+    { no:18, last:"Rumsey",      full:"Chris Rumsey",                    addr:"12107 91 ST NW",       ref:"000-00-053337", lat:53.5752, lon:-113.4809 },
+    { no:19, last:"Sokolowski",  full:"John Sokolowski",                 addr:"10958 130 ST NW",      ref:"000-00-053363", lat:53.5558, lon:-113.5467 },
+    { no:20, last:"Soliman",     full:"Veronica Soliman",                addr:"13227 68 ST NW",       ref:"000-00-053402", lat:53.5933, lon:-113.4457 },
+    { no:21, last:"Turner",      full:"Darryl Turner",                   addr:"17324 119 St NW",      ref:"000-00-053435", lat:53.6352, lon:-113.5287 },
+  ];
+
+  customers.forEach(c => {
+    L.marker([c.lat, c.lon]).addTo(map)
+      .bindPopup(`<b>${c.no}. ${c.last}</b><br><p>${c.full}</p><p>📍 ${c.addr}, Edmonton, AB</p><p>🔖 ${c.ref}</p>`);
+    L.marker([c.lat, c.lon], {
+      icon: L.divIcon({ className:'', html:`<div class="custom-label">${c.no}. ${c.last}</div>`, iconAnchor:[-8,10] }),
+      interactive:false
+    }).addTo(map);
+  });
+</script>
+</body>
+</html>

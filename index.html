@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Customer Maps — Alberta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background:#f0f4f8; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px; }
+    h1 { color:#1F4E79; font-size:26px; margin-bottom:8px; text-align:center; }
+    p.sub { color:#666; font-size:14px; margin-bottom:40px; text-align:center; }
+    .cards { display:flex; flex-wrap:wrap; gap:24px; justify-content:center; }
+    .card { background:white; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.12); padding:30px 28px; width:280px; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.18); }
+    .card .icon { font-size:48px; }
+    .card h2 { font-size:17px; text-align:center; }
+    .card .count { background:#EBF3FB; color:#1F4E79; border-radius:20px; padding:4px 14px; font-size:13px; font-weight:bold; }
+    .card .desc { font-size:12px; color:#888; text-align:center; line-height:1.5; }
+    .card.city { border-top:5px solid #1F4E79; }
+    .card.city h2 { color:#1F4E79; }
+    .card.west { border-top:5px solid #375623; }
+    .card.west h2 { color:#375623; }
+    .card.west .count { background:#EAF5EA; color:#375623; }
+    .card.east { border-top:5px solid #7B2D00; }
+    .card.east h2 { color:#7B2D00; }
+    .card.east .count { background:#FEF9E7; color:#7B2D00; }
+    footer { margin-top:40px; color:#aaa; font-size:12px; }
+  </style>
+</head>
+<body>
+  <h1>📍 Customer Maps — Alberta, Canada</h1>
+  <p class="sub">Click a map to view all customer reference points</p>
+  <div class="cards">
+    <a class="card city" href="Map1_Edmonton_City.html">
+      <div class="icon">🔵</div>
+      <h2>Edmonton City</h2>
+      <div class="count">21 customers</div>
+      <div class="desc">All customers located inside the City of Edmonton, AB</div>
+    </a>
+    <a class="card west" href="Map2_West_OutOfTown.html">
+      <div class="icon">🟢</div>
+      <h2>West — Out of Town</h2>
+      <div class="count">14 customers</div>
+      <div class="desc">Spruce Grove · Stony Plain · Drayton Valley · Edson · Whitecourt · Peers · Mayerthorpe · Rocky Rapids · Parkland County</div>
+    </a>
+    <a class="card east" href="Map3_East_OutOfTown.html">
+      <div class="icon">🟠</div>
+      <h2>East — Out of Town</h2>
+      <div class="count">21 customers</div>
+      <div class="desc">Beaumont · Fort Saskatchewan · Mundare · Vegreville · Tofield · Minburn · Wainwright · Mannville · Two Hills · Edgerton · Sturgeon County</div>
+    </a>
+  </div>
+  <footer>Total: 56 customers | March 2026</footer>
+</body>
+</html>

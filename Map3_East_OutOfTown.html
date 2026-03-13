@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>East Out-of-Town — All Customers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; }
+    #header { background:#7B2D00; color:white; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+    #header h1 { font-size:17px; }
+    #header span { font-size:12px; opacity:0.85; }
+    #map { height:calc(100vh - 54px); width:100%; }
+    .custom-label { background:#FFEB3B; color:#1a1a1a; border:2px solid #E65100; border-radius:4px; padding:2px 7px; font-size:11px; font-weight:bold; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
+    .edm-label { background:#1F4E79; color:white; border:2px solid white; border-radius:4px; padding:2px 8px; font-size:11px; font-weight:bold; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
+    .leaflet-popup-content b { color:#7B2D00; font-size:14px; }
+    .leaflet-popup-content p { margin:3px 0; font-size:12px; color:#333; }
+  </style>
+</head>
+<body>
+<div id="header">
+  <h1>🟠 East of Edmonton — All Out-of-Town Customers</h1>
+  <span>21 customers | Alberta, Canada</span>
+</div>
+<div id="map"></div>
+<script>
+  const map = L.map('map').setView([53.20, -111.80], 7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom:19
+  }).addTo(map);
+
+  L.marker([53.5461, -113.4938], {
+    icon: L.divIcon({ className:'', html:'<div class="edm-label">📍 EDMONTON</div>', iconAnchor:[55,10] }),
+    interactive:false
+  }).addTo(map);
+
+  const customers = [
+    { no:1,  last:"Bilyk",       full:"Adeline Bilyk",                   addr:"52322 RGE Rd 84",           city:"Mannville",          ref:"000-00-053607",  lat:53.3333, lon:-111.1667 },
+    { no:2,  last:"Bombino",     full:"Antonio Bombino",                 addr:"100-23516 Township Rd 560", city:"Sturgeon County",    ref:"000-00-0534444", lat:53.8500, lon:-113.4500 },
+    { no:3,  last:"Cunningham",  full:"Daniel Cunningham",               addr:"5502 53 ST",                city:"Mundare",            ref:"000-00-053383",  lat:53.5500, lon:-112.3300 },
+    { no:4,  last:"Frechette",   full:"Renee Frechette",                 addr:"5226 46 AVE",               city:"Vegreville",         ref:"000-00-053418",  lat:53.4923, lon:-112.0530 },
+    { no:5,  last:"Garnett",     full:"Susan & John Garnett",            addr:"94 Wellington PL",          city:"Fort Saskatchewan",  ref:"000-00-053548",  lat:53.7150, lon:-113.0200 },
+    { no:6,  last:"Heisler",     full:"Bradley Heisler",                 addr:"4113 49 ST",                city:"Vegreville",         ref:"000-00-053392",  lat:53.4913, lon:-112.0550 },
+    { no:7,  last:"Kydd",        full:"Jessica Kydd",                    addr:"58 Greenfield Bend",        city:"Fort Saskatchewan",  ref:"000-00-053476",  lat:53.7109, lon:-113.0137 },
+    { no:8,  last:"Loewen",      full:"Sandy Loewen",                    addr:"SW 2 44 4 W4",              city:"Edgerton",           ref:"000-00-053382",  lat:52.7800, lon:-110.4700 },
+    { no:9,  last:"Pawluk",      full:"William Pawluk",                  addr:"PO Box 255",                city:"Vegreville",         ref:"000-00-053549",  lat:53.4950, lon:-112.0510 },
+    { no:10, last:"Pichota",     full:"Kenny Pichota",                   addr:"4334 60 Ave",               city:"Vegreville",         ref:"000-00-053466",  lat:53.4933, lon:-112.0530 },
+    { no:11, last:"Pocock",      full:"Ryan Pocock / Pocock Farms Ltd",  addr:"SE 2 50 10 W4",             city:"Minburn",            ref:"000-00-053387",  lat:53.3500, lon:-111.8000 },
+    { no:12, last:"Rattray",     full:"Robert Rattray",                  addr:"2413 10 Ave",               city:"Wainwright",         ref:"000-00-053401",  lat:52.8400, lon:-110.8600 },
+    { no:13, last:"Rose",        full:"Gregory Rose",                    addr:"5718 51 Street",            city:"Vegreville",         ref:"P2026-00262",    lat:53.4940, lon:-112.0520 },
+    { no:14, last:"Scarborough", full:"Nathan Scarborough",              addr:"5614 58 ST",                city:"Beaumont",           ref:"000-00-053425",  lat:53.3572, lon:-113.4111 },
+    { no:15, last:"Stemberger",  full:"Robert & Sheila Stemberger",      addr:"2 Whitetail Crt",           city:"Mundare",            ref:"000-00-053389",  lat:53.5510, lon:-112.3310 },
+    { no:16, last:"Taylor",      full:"Beverly Taylor",                  addr:"SE 14 53 13 W4",            city:"Two Hills",          ref:"000-00-053443",  lat:53.7167, lon:-111.7500 },
+    { no:17, last:"Tidsbury",    full:"Christie & Ian Tidsbury",         addr:"4714 52 ST",                city:"Vegreville",         ref:"000-00-053381",  lat:53.4953, lon:-112.0510 },
+    { no:18, last:"Watrin",      full:"Lee Watrin / Watrin Grain Ltd",   addr:"55518 HWY 28A",             city:"Sturgeon County",    ref:"000-00-053464",  lat:53.9200, lon:-113.3500 },
+    { no:19, last:"Wernicke",    full:"Rick Wernicke",                   addr:"NW 24 46 6 W4",             city:"Wainwright",         ref:"000-00-053352",  lat:52.8410, lon:-110.8700 },
+    { no:20, last:"Yound",       full:"Doug & Maria Yound",              addr:"NW 11 54 19 W4",            city:"Tofield",            ref:"000-00-053449",  lat:53.3700, lon:-112.6600 },
+    { no:21, last:"Zacharuk",    full:"Brenda Zacharuk",                 addr:"5221 45 AVE",               city:"Vegreville",         ref:"000-00-053420",  lat:53.4943, lon:-112.0540 },
+  ];
+
+  customers.forEach(c => {
+    L.marker([c.lat, c.lon]).addTo(map)
+      .bindPopup(`<b>${c.no}. ${c.last}</b><br><p>${c.full}</p><p>📍 ${c.addr}, ${c.city}, AB</p><p>🔖 ${c.ref}</p>`);
+    L.marker([c.lat, c.lon], {
+      icon: L.divIcon({ className:'', html:`<div class="custom-label">${c.no}. ${c.last}</div>`, iconAnchor:[-8,10] }),
+      interactive:false
+    }).addTo(map);
+  });
+</script>
+</body>
+</html>
